@@ -14,7 +14,7 @@ As a program gets longer, it may be split in different files for easier maintena
 
 Definitions from a module can be imported into other modules or into the main function to reutilize the code, to avoid the repetition of code and easier maintenance.
 
-A *module* is a file containing Python definitions and statements. The file name is the module name with the suffix .py appended.
+A *module* is a file containing Python definitions and statements, that can be considered to be the same as a code library. The file name is the module name with the suffix .py appended.
 
 Within a module, the module’s name (as a string) is available as the value of the global variable __name__.
 
@@ -59,6 +59,19 @@ from module_name import name1 as alias1
 
 ### Execute modules as scripts
 
+In Python, the special name __main__ is used for two important constructs:
+
+- the name of the top-level environment of the program, which can be checked using the __name__ == '__main__' expression;
+
+- the __main__.py file in Python packages.
+
+Both of these mechanisms are related to Python modules; how users interact with them and how they interact with each other.
+
+If a module is executed in the top-level code environment, its __name__ is set to the string '__main__'.
+
 ```
 if __name__ == "__main__":
 ```
+
+Before executing code, Python interpreter reads source file and define few special variables/global variables.
+If the python interpreter is running that module (the source file) as the main program, it sets the special __name__ variable to have a value “__main__”. If this file is being imported from another module, __name__ will be set to the module’s name.
