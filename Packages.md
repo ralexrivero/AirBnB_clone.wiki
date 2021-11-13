@@ -10,7 +10,7 @@ Other way to organize the code is create functions for that code that will be re
 
 Classes are a way to organize the code in a way that is more readable and easy to understand. From classes we can create objects, from where we can instantiate new data.
 
-As a program gets longer, it may be split in different files for easier maintenance.
+As a program gets longer, it may be split in different files for easier maintenance. There is a way to link all of these files together in modules. Each one of the .py files is a module, and using the import statements between modules we are able to use the code from one module to another.
 
 Definitions from a module can be imported into other modules or into the main function to reutilize the code, to avoid the repetition of code and easier maintenance.
 
@@ -19,12 +19,14 @@ A *module* is a file containing Python definitions and statements, that can be c
 Within a module, the module’s name (as a string) is available as the value of the global variable __name__.
 
 To import a module, use the import statement:
-```
+
+```python
 import module_name
 ```
+
 This does not enter the names of the functions defined in module_name directly in the current symbol table; it only enters the module name module_name there. Using the module name can be accessed the functions defined in the module by using the dot operator:
 
-```
+```python
 module_name.function_name()
 ```
 
@@ -41,19 +43,19 @@ Modules can import other modules. It is customary but not required to place all 
 
 There is a variant of the import statement that imports names from a module directly into the importing module’s symbol table.
 
-```
+```python
 from module_name import name1, name2
 ```
 
 If the module name is followed by *as*, then the name following *as* is bound directly to the imported module.
 
-```
+```python
 from module_name import name1 as new_name1
 ```
 
 It can also be used when utilising *from* with similar effects:
 
-```
+```python
 from module_name import name1 as alias1
 ```
 
@@ -69,9 +71,28 @@ Both of these mechanisms are related to Python modules; how users interact with 
 
 If a module is executed in the top-level code environment, its __name__ is set to the string '__main__'.
 
-```
+```python
 if __name__ == "__main__":
 ```
 
 Before executing code, Python interpreter reads source file and define few special variables/global variables.
 If the python interpreter is running that module (the source file) as the main program, it sets the special __name__ variable to have a value “__main__”. If this file is being imported from another module, __name__ will be set to the module’s name.
+
+### Managing Packages
+
+Packages are a way of structuring Python’s module namespace by using “dotted module names”.
+Packages is simply a folder containing modules.
+The way to importa a package is to use the import statement:
+First call the package name, then the module name.
+
+```python
+import package_name.module_name
+```
+
+- *notice the dot between package and module names*
+
+Each folder must contain the magic file `__init__.py` to be considered a package.
+
+Modules intended for use as the main module of a Python application must *always use absolute imports*.
+
+### Circular import
