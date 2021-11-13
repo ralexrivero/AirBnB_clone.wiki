@@ -26,10 +26,11 @@ Create a simple class called Book that has three attributes: title, author, and 
 ```python
 class Book():
     """docstring"""
-    def __init__(self, title, author, pages):
+    def __init__(self, title, author, pages, price):
         self.title = title
         self.author = author
         self.pages = pages
+        self.price = price
 ```
 
 The __init__() function is called to initialize the new object with information, and is called before any other functions defined in the class.
@@ -41,8 +42,8 @@ The *class* keyword is used to define a new class follow by the name of the clas
 To create instances of the class, use the `()` to call the class and pass in the arguments that are required.
 
 ```python
-book1 = Book('Python Rocks', 'Ronald Alexander', 200)
-book2 = Book('Python for Beginners', 'Rodrigo Mato', 100)
+book1 = Book('Python Rocks', 'Ronald Alexander', 200, 39.99)
+book2 = Book('Python for Beginners', 'Rodrigo Mato', 100, 49.99)
 ```
 
 This is an example of a class definition that creates two instances (objects) of the class Book.
@@ -52,6 +53,7 @@ print(book1)
 print(book1.title)
 print(book1.author)
 print(book1.pages)
+print(book1.price)
 ```
 
 ```bash
@@ -59,4 +61,24 @@ print(book1.pages)
 Python Rocks
 Ronald Alexander
 200
+39.99
+```
+
+## Instances methods and attributes
+
+Create an instance method to print the price of the book.
+
+```python
+def getprice(self):
+    return self.price
+```
+
+print the price of the book
+
+```python
+print("Price: {:.2f}".format(book1.getprice()))
+```
+
+```bash
+Price: 39.99
 ```
