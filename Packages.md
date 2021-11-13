@@ -71,12 +71,16 @@ Both of these mechanisms are related to Python modules; how users interact with 
 
 If a module is executed in the top-level code environment, its __name__ is set to the string '__main__'.
 
+Before executing code, Python interpreter reads source file and define few special variables/global variables.
+If the python interpreter is running that module (the source file) as the main program, it sets the special __name__ variable to have a value “__main__”. If this file is being imported from another module, __name__ will be set to the module’s name.
+
+Use the next code to ensure that the module is executed at the top level and only execute a given function or statement if the module is run as the main program using:
+
 ```python
 if __name__ == "__main__":
 ```
 
-Before executing code, Python interpreter reads source file and define few special variables/global variables.
-If the python interpreter is running that module (the source file) as the main program, it sets the special __name__ variable to have a value “__main__”. If this file is being imported from another module, __name__ will be set to the module’s name.
+This is a good practice to avoid executing code in a module when it is imported and only run code of the main file.
 
 ### Managing Packages
 
@@ -91,8 +95,26 @@ import package_name.module_name
 
 - *notice the dot between package and module names*
 
-Each folder must contain the magic file `__init__.py` to be considered a package.
+Each folder must contain the magic file `__init__.py` to be considered a package by the interpreter.
 
 Modules intended for use as the main module of a Python application must *always use absolute imports*.
 
-### Circular import
+### import
+
+You can use multiple packages and packages inside packages.
+
+```python
+import package_name.subpackage.module_name
+```
+
+`from` statements can be used to import names from a module or package.
+
+```python
+from package_name.subpackage import module_name
+```
+
+You can be specifit to import a specific name from a module or package. Importing a module from a package, a subpackage, or a module or function with or without an alias given by the *as* keyword.
+
+### __name__
+
+`__main__` is a special name that is used to identify the main module of a Python program.
